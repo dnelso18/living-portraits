@@ -1,0 +1,21 @@
+flask
+flask-cors
+opencv-python
+numpy
+pillow
+pydub
+pyttsx3
+# PyTorch with CUDA support will be installed separately
+# Use: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+
+# Stable Diffusion and Scene Generation
+diffusers
+transformers
+accelerate
+safetensors
+# xformers - optional, removed due to version conflicts with PyTorch
+
+# Background Removal and Compositing
+rembg
+onnxruntime
+scipy

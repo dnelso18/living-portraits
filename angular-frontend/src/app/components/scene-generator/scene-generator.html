@@ -1,0 +1,164 @@
+<div class="scene-generator">
+  <h2>Generate Scene Background</h2>
+
+  <div class="generator-form">
+    <!-- Scene Name -->
+    <div class="form-group">
+      <label for="sceneName">Scene Name *</label>
+      <input
+        type="text"
+        id="sceneName"
+        [(ngModel)]="sceneName"
+        placeholder="e.g., medieval_castle"
+        [disabled]="isGenerating"
+      />
+    </div>
+
+    <!-- Scene Description -->
+    <div class="form-group">
+      <label for="sceneDescription">Scene Description *</label>
+      <textarea
+        id="sceneDescription"
+        [(ngModel)]="sceneDescription"
+        placeholder="Describe the scene in detail..."
+        rows="4"
+        [disabled]="isGenerating"
+      ></textarea>
+    </div>
+
+    <!-- Example Descriptions -->
+    <div class="examples">
+      <p class="examples-label">Or try an example:</p>
+      <div class="example-chips">
+        @for (example of exampleDescriptions; track example) {
+          <button
+            type="button"
+            class="example-chip"
+            (click)="useExampleDescription(example)"
+            [disabled]="isGenerating"
+          >
+            {{ example.substring(0, 40) }}...
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Style Selection -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="style">Style</label>
+        <select id="style" [(ngModel)]="style" [disabled]="isGenerating">
+          @for (styleOption of styleOptions; track styleOption) {
+            <option [value]="styleOption">{{ styleOption }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="lighting">Lighting</label>
+        <select id="lighting" [(ngModel)]="lighting" [disabled]="isGenerating">
+          @for (lightingOption of lightingOptions; track lightingOption) {
+            <option [value]="lightingOption">{{ lightingOption }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="timeOfDay">Time of Day</label>
+        <select id="timeOfDay" [(ngModel)]="timeOfDay" [disabled]="isGenerating">
+          @for (timeOption of timeOptions; track timeOption) {
+            <option [value]="timeOption">{{ timeOption }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- Advanced Options -->
+    <details class="advanced-options">
+      <summary>Advanced Options</summary>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="numInferenceSteps">
+            Inference Steps ({{ numInferenceSteps }})
+          </label>
+          <input
+            type="range"
+            id="numInferenceSteps"
+            [(ngModel)]="numInferenceSteps"
+            min="10"
+            max="50"
+            step="5"
+            [disabled]="isGenerating"
+          />
+          <small>Higher = better quality but slower</small>
+        </div>
+
+        <div class="form-group">
+          <label for="guidanceScale">
+            Guidance Scale ({{ guidanceScale }})
+          </label>
+          <input
+            type="range"
+            id="guidanceScale"
+            [(ngModel)]="guidanceScale"
+            min="1"
+            max="20"
+            step="0.5"
+            [disabled]="isGenerating"
+          />
+          <small>Higher = more literal interpretation</small>
+        </div>
+      </div>
+    </details>
+
+    <!-- Error Message -->
+    @if (errorMessage) {
+      <div class="error-message">
+        <strong>Error:</strong> {{ errorMessage }}
+      </div>
+    }
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="generateScene()"
+        [disabled]="isGenerating"
+      >
+        @if (isGenerating) {
+          <span class="spinner"></span>
+          Generating... (this may take 30-60 seconds)
+        } @else {
+          Generate Scene
+        }
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="reset()"
+        [disabled]="isGenerating"
+      >
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- Generated Scene Preview -->
+  @if (generatedImagePath) {
+    <div class="scene-preview">
+      <h3>Generated Scene</h3>
+      <div class="preview-container">
+        <img [src]="getImageUrl(generatedImagePath)" alt="Generated scene" />
+      </div>
+      <div class="preview-info">
+        <p><strong>Scene ID:</strong> {{ generatedSceneId }}</p>
+        <p><strong>Path:</strong> {{ generatedImagePath }}</p>
+        <p class="success-message">
+          Scene generated successfully! You can now use this scene when creating portraits.
+        </p>
+      </div>
+    </div>
+  }
+</div>

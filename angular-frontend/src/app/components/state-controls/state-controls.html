@@ -1,0 +1,40 @@
+<div class="state-controls">
+  <div class="portrait-header">
+    <h2>{{ portraitName || 'Living Portrait' }}</h2>
+  </div>
+
+  @if (stateInfo) {
+    <div class="current-state-info">
+      <div class="state-badge" [ngClass]="getStateClass(stateInfo.current_state)">
+        {{ stateInfo.current_state }}
+      </div>
+      <div class="state-stats">
+        <span>Duration: {{ getFormattedDuration() }}</span>
+        <span>Greetings (1h): {{ stateInfo.greeting_count_last_hour }}/5</span>
+      </div>
+    </div>
+  }
+
+  <div class="controls-section">
+    <h3>State Controls</h3>
+    <div class="state-buttons">
+      @for (state of states; track state) {
+        <button
+          class="state-button"
+          [ngClass]="getStateClass(state)"
+          [class.active]="isCurrentState(state)"
+          (click)="onTransitionClick(state)"
+        >
+          {{ state }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="detection-section">
+    <h3>Detection</h3>
+    <button class="simulate-btn" (click)="onSimulateClick()">
+      Simulate Motion Detection
+    </button>
+  </div>
+</div>

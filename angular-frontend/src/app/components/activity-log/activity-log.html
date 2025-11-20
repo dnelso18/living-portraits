@@ -1,0 +1,22 @@
+<div class="activity-log">
+  <h3>Recent Activity</h3>
+  @if (activities.length === 0) {
+    <p class="no-activity">No activity yet</p>
+  } @else {
+    <div class="activity-list">
+      @for (activity of activities; track activity.id) {
+        <div class="activity-item">
+          <div class="activity-state" [ngClass]="getStateClass(activity.state)">
+            {{ activity.state }}
+          </div>
+          <div class="activity-details">
+            @if (activity.trigger_type) {
+              <span class="trigger">{{ activity.trigger_type }}</span>
+            }
+            <span class="time">{{ formatTime(activity.started_at) }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

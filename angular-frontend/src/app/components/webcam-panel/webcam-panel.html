@@ -1,0 +1,11 @@
+<div class="webcam-panel">
+  <h3>Webcam Feed</h3>
+  <div class="webcam-container">
+    <video #webcamVideo autoplay playsinline class="webcam-video"></video>
+    <div class="status-indicator" [class.active]="isActive"></div>
+  </div>
+  <div class="webcam-controls">
+    <button (click)="startWebcam()" [disabled]="isActive">Start Webcam</button>
+    <button (click)="stopWebcam()" [disabled]="!isActive">Stop Webcam</button>
+  </div>
+</div>

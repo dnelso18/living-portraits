@@ -1,0 +1,30 @@
+<div class="portrait-viewer">
+  @if (isLoading) {
+    <div class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Loading animation...</p>
+    </div>
+  }
+
+  @if (videoUrl) {
+    <video
+      #videoElement
+      [src]="videoUrl"
+      (ended)="onVideoEnded()"
+      class="portrait-video"
+      playsinline
+      [class.hidden]="isLoading"
+    ></video>
+  } @else {
+    <div class="no-clip-message">
+      <p>No animation clip available</p>
+      <small>Waiting for state change...</small>
+    </div>
+  }
+
+  @if (clip) {
+    <div class="clip-info">
+      <span class="clip-name">{{ clip.clip_name }}</span>
+    </div>
+  }
+</div>
